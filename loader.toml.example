@@ -1,0 +1,3 @@
+# Copy to loader.toml and set your VPS endpoint before building release client.
+[client]
+server_url = "https://your-domain.example:9443"
