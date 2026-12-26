@@ -7,6 +7,14 @@ mkdir -p "$OUT_DIR"
 
 cd "$ROOT_DIR"
 
+if [[ -z "${SIMONA_SERVER_URL:-}" && -f "$ROOT_DIR/loader.toml" ]]; then
+  url="$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb")).get("server_url", "").strip())' "$ROOT_DIR/loader.toml" 2>/dev/null || true)"
+  if [[ -n "$url" ]]; then
+    export SIMONA_SERVER_URL="$url"
+    echo "[config] Using server_url from local loader.toml"
+  fi
+fi
+
 echo "[1/2] Building Linux client (release)..."
 cargo build --release --locked --manifest-path client/Cargo.toml
 cp -f client/target/release/loader "$OUT_DIR/loader-linux"
