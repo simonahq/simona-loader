@@ -2092,10 +2092,14 @@ dependencies = [
 [[package]]
 name = "simona-ui"
 version = "0.1.0"
-source = "git+https://github.com/simonahq/simona-ui.git?branch=main#321c313887a34b15eafa3c42db2cdb25bf4f4857"
+source = "git+https://github.com/simonahq/simona-ui.git?branch=main#821e7b1fdc14e287a74d68cbf580b7d6d73fea37"
 dependencies = [
+ "glium",
  "imgui",
+ "imgui-glium-renderer",
+ "imgui-winit-support",
  "tiny-skia",
+ "winit",
 ]
 
 [[package]]
