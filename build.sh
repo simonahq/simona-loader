@@ -8,7 +8,7 @@ mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
 
 if [[ -z "${SIMONA_SERVER_URL:-}" && -f "$ROOT_DIR/loader.toml" ]]; then
-  url="$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb")).get("server_url", "").strip())' "$ROOT_DIR/loader.toml" 2>/dev/null || true)"
+  url="$(python3 -c 'import sys, tomllib; d = tomllib.load(open(sys.argv[1], "rb")); print((d.get("server_url") or d.get("client", {}).get("server_url", "")).strip())' "$ROOT_DIR/loader.toml" 2>/dev/null || true)"
   if [[ -n "$url" ]]; then
     export SIMONA_SERVER_URL="$url"
     echo "[config] Using server_url from local loader.toml"
